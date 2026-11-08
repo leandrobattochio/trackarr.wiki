@@ -3,7 +3,7 @@ The API has **no authentication** (see [Home](Home#security)): keep it on a trus
 Main endpoints:
 
 - `GET /api/integrations`
-- `POST /api/integrations`
+- `POST /api/integrations` (`{ pluginId, payload, proxyId? }`; `proxyId` is also on `PUT` and in every integration response)
 - `PUT /api/integrations/{id}`
 - `DELETE /api/integrations/{id}`
 - `POST /api/integrations/{id}/sync`
@@ -17,6 +17,10 @@ Main endpoints:
 - `DELETE /api/plugins/{pluginId}/override` (Use official)
 - `GET /api/plugins/{pluginId}/diff` (base, your override, the latest official version and the changelog since the base)
 - `POST /api/plugins/test` (dry run: `{ integrationId, yaml }` or `{ integrationId, useOfficial: true }`)
+- `GET /api/proxies` (the password is never returned; `hasPassword` says whether one is stored)
+- `POST /api/proxies` and `PUT /api/proxies/{id}` (`{ name, type: "http" | "socks4" | "socks5", host, port, username, password }`; on update a `null` password keeps the stored one and `""` clears it)
+- `DELETE /api/proxies/{id}` (`409` with the integrations that use it)
+- `POST /api/proxies/test` (`{ id?, proxy }`: requests `Proxies:TestUrl` through the proxy; with `id`, a `null` password uses the stored one)
 - `GET /api/settings`
 - `PUT /api/settings`
 - `GET /api/about`

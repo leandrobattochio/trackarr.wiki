@@ -5,6 +5,7 @@ trackarr is a self-hosted dashboard for private tracker monitoring. It lets you 
 - [Installation](Installation): Docker Compose, building the image, data storage and backups
 - [Configuration](Configuration): every setting and environment variable
 - [Using PostgreSQL](Using-PostgreSQL): the optional PostgreSQL database, startup failures, moving between SQLite and PostgreSQL
+- [Proxies](Proxies): reaching a tracker through an HTTP or SOCKS proxy
 - [Plugins](Plugins): official, override and custom plugins, the startup download and the plugin YAML
 - [Upgrading](Upgrading): what changes between versions
 - [Development](Development): architecture, running from source, tests, database migrations

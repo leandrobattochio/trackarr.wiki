@@ -3,6 +3,7 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Using PostgreSQL](Using-PostgreSQL)
+- [Proxies](Proxies)
 - [Plugins](Plugins)
 - [Upgrading](Upgrading)
 - [Development](Development)
