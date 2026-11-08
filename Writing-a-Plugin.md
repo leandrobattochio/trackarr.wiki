@@ -1,14 +1,14 @@
-This page is for someone who wants trackarr to read a tracker it does not support yet, or to fix a plugin that stopped working, without knowing the plugin format in advance. It explains how to find out what kind of site the tracker is, and how the official plugins read each kind. The full list of YAML keys is in the `trackarr-plugins` [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md); this page explains how to use them.
+Use this page to make trackarr read a tracker it does not support yet, or to fix a plugin that stopped working. You do not need to know the plugin format first. The full list of YAML keys is in the `trackarr-plugins` [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md).
 
 ## The three kinds of tracker
 
-Every plugin does the same thing: it asks the tracker for a page or an API answer, picks the numbers out of it, and tells trackarr which number is which. What changes from one tracker to another is **what the answer looks like**, and that decides how the numbers are picked out.
+Every plugin does the same thing: it asks the tracker for a page or an API answer, picks the numbers out of it, and tells trackarr which number is which. Trackers differ in what that answer looks like, and the shape of the answer decides how the plugin picks the numbers out.
 
 | Kind | What the tracker answers | How the plugin reads it | Official plugins of this kind |
 | --- | --- | --- | --- |
-| **UNIT3D** | A standard JSON API, the same on every UNIT3D tracker | `path`, by field name | `capybarabr`, `fearnopeer`, `seedpool` |
-| **Its own JSON API** | JSON, but in a format only this tracker uses | `path`, by field name | `myanonamouse` |
-| **HTML page** | The same web page you see in the browser | `regex`, by searching the page text | `bj-share`, `asc` |
+| UNIT3D | A standard JSON API, the same on every UNIT3D tracker | `path`, by field name | `capybarabr`, `fearnopeer`, `seedpool` |
+| Its own JSON API | JSON, but in a format only this tracker uses | `path`, by field name | `myanonamouse` |
+| HTML page | The same web page you see in the browser | `regex`, by searching the page text | `bj-share`, `asc` |
 
 Reading JSON is easy and rarely breaks. Reading HTML works on any site but breaks whenever the site changes its layout. So always check the kinds in the order of the table: use HTML only when the tracker has no API.
 
@@ -47,9 +47,9 @@ A plugin logs in with one of two kinds of credential. Find out which one the tra
 
 ### How to recognise it
 
-- The page footer, or the About page, mentions **UNIT3D**.
+- The page footer, or the About page, mentions UNIT3D.
 - Addresses look like `/torrents`, `/users/<your name>`, `/forums`, `/requests`.
-- Your account settings have an **API key** page.
+- Your account settings have an API key page.
 
 To be sure, copy your API key and open this address in the browser, with your tracker and key:
 
@@ -128,14 +128,13 @@ The answer has some values at the top and others nested inside objects:
 
 `path` follows the nesting with dots: `path: "snatch_summary.sSat.count"` reads `120`. Field names are case-insensitive. Lists (`[ ... ]`) cannot be read by position; if the number you need is only inside a list, this kind does not fit and the tracker has to be read some other way.
 
-Two more things this plugin shows:
+MyAnonamouse splits seeding torrents into several counters, and trackarr wants one number, so the `mapping` line adds them: `seedingTorrents: "steps.user.seeding_satisfied + steps.user.seeding_unsatisfied + ..."`.
 
-- **Adding values together.** MyAnonamouse splits seeding torrents into several counters, and trackarr wants one number. A `mapping` line can add them: `seedingTorrents: "steps.user.seeding_satisfied + steps.user.seeding_unsatisfied + ..."`.
-- **Detecting an expired session.** `validate` with `onFail: authFailed` on `username` makes an answer with an empty username count as a login failure, so trackarr tells the user to replace the credential instead of showing a generic error.
+The plugin also has a `validate` rule with `onFail: authFailed` on `username`. An answer with an empty username then counts as a login failure, and trackarr tells the user to replace the credential instead of showing a generic error.
 
 ## Kind 3: HTML pages
 
-When there is no API, the plugin downloads the same page you see in the browser and searches its text with a **regular expression** (regex): a pattern that describes the text around the number, with a marked spot for the number itself.
+When there is no API, the plugin downloads the same page you see in the browser and searches its text with a regular expression (regex): a pattern that describes the text around the number, with a marked spot for the number itself.
 
 ### How to recognise it
 
@@ -180,7 +179,7 @@ Without the YAML escaping (explained below), the pattern is `<li\s+class="toolti
 
 trackarr runs every regex ignoring case, and `.` also matches line breaks, so you do not need flags. If a pattern matches more than once, the first match is used.
 
-A good regex starts from a **landmark that does not change**, such as a label (`Enviado:`), an `id` (`stats_bjpontos`) or a distinctive class, and captures as little as possible around it. Avoid depending on the order of elements or on the exact number of spaces.
+A good regex starts from a landmark that does not change, such as a label (`Enviado:`), an `id` (`stats_bjpontos`) or a distinctive class, and captures as little as possible around it. Avoid depending on the order of elements or on the exact number of spaces.
 
 ### Counting rows instead of reading a number
 
@@ -271,7 +270,7 @@ Then, in trackarr:
 
 ## Sending it to trackarr-plugins
 
-A plugin you created lives only in your trackarr. To make it official, so that every install receives it and its fixes, send it as a pull request (PR) to [`trackarr-plugins`](https://github.com/leandrobattochio/trackarr-plugins). A fix to an official plugin goes the same way. trackarr cannot open the PR for you. The full rules are in [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md); this is the path step by step.
+A plugin you created lives only in your trackarr. To make it official, so that every install receives it and its fixes, send it as a pull request (PR) to [`trackarr-plugins`](https://github.com/leandrobattochio/trackarr-plugins). A fix to an official plugin goes the same way. trackarr cannot open the PR for you. The full rules are in [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md).
 
 ### What you need
 
@@ -336,7 +335,7 @@ The validator prints `OK` or `INVALID` with the reason for each file. `pnpm buil
 
 ### 4. Commit and push
 
-Commit the plugin **together with** the new `index.json`:
+Commit the plugin and the new `index.json` in the same commit:
 
 ```bash
 git add plugins/my-tracker.yaml index.json
