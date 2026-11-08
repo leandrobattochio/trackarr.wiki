@@ -47,4 +47,4 @@ stateDiagram-v2
     Orphan --> Orphan: Keeps working
 ```
 
-An override is a full copy of the YAML, shared by every integration of that plugin. If it becomes invalid, its integrations show an "invalid override" error and stop syncing; they do not fall back to the official version.
+An override is a full copy of the YAML, shared by every integration of that plugin. When the plugin extends a base, the override keeps the `extends`, so a base update still reaches it. If it becomes invalid, its integrations show an "invalid override" error and stop syncing; they do not fall back to the official version.

@@ -6,7 +6,7 @@ Every plugin does the same thing: it asks the tracker for a page or an API answe
 
 | Kind | What the tracker answers | How the plugin reads it | Official plugins of this kind |
 | --- | --- | --- | --- |
-| UNIT3D | A standard JSON API, the same on every UNIT3D tracker | `path`, by field name | `capybarabr`, `fearnopeer`, `seedpool` |
+| UNIT3D | A standard JSON API, the same on every UNIT3D tracker | the `unit3d` base, already written | `aither`, `blutopia`, `capybarabr`, `fearnopeer`, `seedpool` and 40 more |
 | Its own JSON API | JSON, but in a format only this tracker uses | `path`, by field name | `myanonamouse` |
 | HTML page | The same web page you see in the browser | `regex`, by searching the page text | `bj-share`, `asc` |
 
@@ -16,7 +16,7 @@ Reading JSON is easy and rarely breaks. Reading HTML works on any site but break
 flowchart TD
     A[New tracker] --> B{"Footer or About says UNIT3D?<br/>Settings have an API key?"}
     B -- yes --> C{"/api/user?api_token=KEY<br/>returns your stats as JSON?"}
-    C -- yes --> U[UNIT3D: copy capybarabr.yaml]
+    C -- yes --> U[UNIT3D: extends: unit3d]
     C -- no --> D
     B -- no --> D{"Tracker documents an API,<br/>or DevTools shows JSON with your stats?"}
     D -- yes --> J[Own JSON API: start from myanonamouse.yaml]
@@ -49,7 +49,8 @@ A plugin logs in with one of two kinds of credential. Find out which one the tra
 
 - The page footer, or the About page, mentions UNIT3D.
 - Addresses look like `/torrents`, `/users/<your name>`, `/forums`, `/requests`.
-- Your account settings have an API key page.
+- Your account settings have an API key page, at `users/<your name>/apikeys`.
+- [Prowlarr](https://github.com/Prowlarr/Indexers/tree/master/definitions) lists the engine of each tracker it knows on the last line of its definition, for example `# json UNIT3D 9.2.0`. A line that says `(custom)` or `based on UNIT3D` means a modified UNIT3D, which may answer differently.
 
 To be sure, copy your API key and open this address in the browser, with your tracker and key:
 
@@ -73,25 +74,30 @@ If the browser shows JSON with your name and stats, the tracker is UNIT3D. It lo
 }
 ```
 
+The address only exists from UNIT3D 8.3.5 on. An older tracker answers with an error page, and no UNIT3D plugin works with it.
+
 ### How to make the plugin
 
-Copy [`capybarabr.yaml`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/plugins/capybarabr.yaml) and change only these lines:
+The UNIT3D plugin is already written, as the [`unit3d` base](https://github.com/leandrobattochio/trackarr-plugins/blob/main/bases/unit3d.yaml). A plugin for one more UNIT3D tracker only names it and points at it (trackarr 0.6 and later):
 
 ```yaml
 pluginId: my-tracker              # lowercase letters, digits and hyphens
 displayName: My Tracker           # the name shown in the UI
+version: 1.0.0
+schemaVersion: 2                  # 2 is the format that has 'extends'
+extends: unit3d
 baseUrls:
   - https://tracker.example/      # the tracker's address, ending in /
 ```
 
-The rest already matches the UNIT3D API:
+Every other key comes from the base, which matches the UNIT3D API:
 
 - the `user` step requests `api/user?api_token={{apiKey}}`, where `{{apiKey}}` is replaced by the key the user types in the integration form;
 - each `extract` entry takes one field of the JSON by its name (`path: "uploaded"`);
 - `transform: byteSize` turns text such as `1.23 TiB` into a number of bytes, which is what trackarr stores;
 - `validate` checks that `username` is not empty, so an answer that is not really your account is not saved as zeros.
 
-If a field does not exist on that tracker (an older UNIT3D version may have no `buffer` or `hit_and_runs`), **Test** fails on that field. Remove its `extract` entry, its line in `mapping` and its tile in `dashboard`. Only the optional stats can be removed: `seedBonus`, `buffer` and `hitAndRuns`.
+If the tracker is a modified UNIT3D and one field is missing or different, **Test** fails on that field. Write that key in your plugin: a key the plugin sets replaces the base's whole. For example, to drop the buffer tile, copy the `dashboard` from the base without it. [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md#plugin-bases) explains the rules of bases.
 
 ## Kind 2: the tracker's own JSON API
 
@@ -304,7 +310,7 @@ git switch -c add-my-tracker        # or fix-bj-share-ratio
 1. In trackarr, open the plugin in the editor and copy all of its YAML.
 2. Save it as `plugins/<pluginId>.yaml`, for example `plugins/my-tracker.yaml`. The file name must equal the `pluginId`, and the extension must be `.yaml`, not `.yml`.
 3. Set the version fields:
-   - **New plugin:** `version: 1.0.0`, `schemaVersion: 1`, and one `changelog` entry for `1.0.0` with today's date.
+   - **New plugin:** `version: 1.0.0`, `schemaVersion: 1` (or `2` with `extends`), and one `changelog` entry for `1.0.0` with today's date.
    - **Fix to an official plugin:** raise `version` (a regex fix is a patch, `1.0.0` to `1.0.1`; a new metric is a minor, `1.1.0`; a new required field is a major, `2.0.0`) and add a `changelog` entry for it at the **top** of the list.
 
    ```yaml
@@ -326,7 +332,7 @@ Any change to the file, even a comment, must raise `version`: trackarr detects u
 From the `trackarr-plugins` folder:
 
 ```bash
-dotnet run --project ../trackarr/backend/tools/TrackerStats.PluginValidator -- plugins/*.yaml
+dotnet run --project ../trackarr/backend/tools/TrackerStats.PluginValidator -- --bases bases plugins/*.yaml
 pnpm install
 pnpm build-index
 ```

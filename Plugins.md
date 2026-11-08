@@ -10,7 +10,7 @@ A plugin is a YAML file that tells the engine how to log into a tracker, which r
 
 | Kind | Badge | Where it comes from | Stored in | Changed by |
 | --- | --- | --- | --- | --- |
-| **Official** | `Official v1.2.0` | The [`trackarr-plugins`](https://github.com/leandrobattochio/trackarr-plugins) repository (`asc`, `bj-share`, `capybarabr`, `fearnopeer`, `myanonamouse` and `seedpool` today) | `<Data__Directory>/plugins/official/` | Only the startup download |
+| **Official** | `Official v1.2.0` | The [`trackarr-plugins`](https://github.com/leandrobattochio/trackarr-plugins) repository (the files in its [`plugins/`](https://github.com/leandrobattochio/trackarr-plugins/tree/main/plugins) folder) | `<Data__Directory>/plugins/official/` | Only the startup download |
 | **Override** | `Edited (base v1.1.0)` | Created when you save changes to an official plugin; it records the official version it was based on | `<Data__Directory>/plugins/overrides/` | Only you, from the UI. The download never touches it |
 | **Custom** | `Custom v1.0.0` | Created with **New Plugin**, with an id that is not an official id | `<Data__Directory>/plugins/custom/` | Only you, from the UI. The download never touches it |
 
@@ -29,7 +29,8 @@ Other badges:
 A plugin file has these top-level keys:
 
 - `pluginId`, `displayName`: the id integrations use (it must equal the file name) and the label shown in the UI
-- `version`, `schemaVersion`, `changelog`: the plugin's semver version, the YAML format it uses (`1` today, required in custom plugins) and its release notes
+- `version`, `schemaVersion`, `changelog`: the plugin's semver version, the YAML format it uses (`1`, or `2` with `extends`; required in custom plugins) and its release notes
+- `extends`: a plugin base whose keys the plugin inherits, such as `unit3d` (trackarr 0.6 and later)
 - `fields`: form inputs required to configure an integration
 - `customFields`: optional tracker-specific inputs beyond the shared integration fields
 - `http`: shared base URL and headers

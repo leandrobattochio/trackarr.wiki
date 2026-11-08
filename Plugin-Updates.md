@@ -31,4 +31,6 @@ sequenceDiagram
     end
 ```
 
+Since trackarr 0.6 the index also lists plugin bases, which hold what the plugins of one tracker engine share (see [Writing a plugin](Writing-a-Plugin)). They are stored in `<Data__Directory>/plugins/bases/` and downloaded before the plugins, so a plugin that extends a base is checked against the new base. A base update reaches every plugin that extends it, overrides and custom plugins included, without a new plugin version, and appears in **What's New** and **Settings > About**. A base removed from the index stays on disk.
+
 Every file is checked against the sha256 in `index.json`. Overrides and custom plugins are never written. The Docker image embeds a snapshot of `trackarr-plugins` taken at build time, so a first start without internet still has the official plugins.
