@@ -8,6 +8,7 @@
   - [Managing plugins](Managing-Plugins)
   - [Plugin updates](Plugin-Updates)
   - [Writing a plugin](Writing-a-Plugin)
+  - [Plugin reference](Plugin-Reference)
   - [Sending it to trackarr-plugins](Writing-a-Plugin#sending-it-to-trackarr-plugins)
 - [Upgrading](Upgrading)
 - [Development](Development)

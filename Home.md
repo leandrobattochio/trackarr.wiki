@@ -10,6 +10,7 @@ trackarr is a self-hosted dashboard for private tracker monitoring. It lets you 
   - [Managing plugins](Managing-Plugins): editing, testing and creating plugins in the UI
   - [Plugin updates](Plugin-Updates): the download of the official plugins on every start
   - [Writing a plugin](Writing-a-Plugin): UNIT3D, JSON APIs and HTML regexes explained, and how to send a plugin as a pull request
+  - [Plugin reference](Plugin-Reference): every key of the plugin YAML, plugin bases and the version rules
 - [Upgrading](Upgrading): what changes between versions
 - [Development](Development): architecture, running from source, tests, database migrations
 - [API](API): the HTTP endpoints

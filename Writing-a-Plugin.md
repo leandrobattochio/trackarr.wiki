@@ -1,4 +1,4 @@
-Use this page to make trackarr read a tracker it does not support yet, or to fix a plugin that stopped working. You do not need to know the plugin format first. The full list of YAML keys is in the `trackarr-plugins` [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md).
+Use this page to make trackarr read a tracker it does not support yet, or to fix a plugin that stopped working. You do not need to know the plugin format first. Every YAML key is in the [Plugin reference](Plugin-Reference).
 
 ## The three kinds of tracker
 
@@ -97,7 +97,7 @@ Every other key comes from the base, which matches the UNIT3D API:
 - `transform: byteSize` turns text such as `1.23 TiB` into a number of bytes, which is what trackarr stores;
 - `validate` checks that `username` is not empty, so an answer that is not really your account is not saved as zeros.
 
-If the tracker is a modified UNIT3D and one field is missing or different, **Test** fails on that field. Write that key in your plugin: a key the plugin sets replaces the base's whole. For example, to drop the buffer tile, copy the `dashboard` from the base without it. [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md#plugin-bases) explains the rules of bases.
+If the tracker is a modified UNIT3D and one field is missing or different, **Test** fails on that field. Write that key in your plugin: a key the plugin sets replaces the base's whole. For example, to drop the buffer tile, copy the `dashboard` from the base without it. The [Plugin reference](Plugin-Reference#plugin-bases) explains the rules of bases.
 
 ## Kind 2: the tracker's own JSON API
 

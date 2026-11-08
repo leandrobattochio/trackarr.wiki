@@ -5,6 +5,7 @@ A plugin is a YAML file that tells the engine how to log into a tracker, which r
 - [Managing plugins](Managing-Plugins): editing, testing, creating and deleting plugins from the UI, and the life of an override
 - [Plugin updates](Plugin-Updates): how the official plugins are downloaded on every start
 - [Writing a plugin](Writing-a-Plugin): how to tell which kind of site a tracker is (UNIT3D, its own JSON API or plain HTML) and how to read its stats
+- [Plugin reference](Plugin-Reference): every key of the plugin YAML, plugin bases and the version rules
 
 ## Official, override and custom plugins
 
@@ -38,7 +39,7 @@ A plugin file has these top-level keys:
 - `mapping`: how extracted values map into trackarr's stats
 - `dashboard`: which stats should be shown on the UI card, including optional `byteUnitSystem` for binary vs decimal byte formatting
 
-The plugin editor checks the plugin structure as well as the YAML syntax. It completes field names and enum values, offers snippets for common blocks, and refuses to save a malformed or invalid plugin. [Writing a plugin](Writing-a-Plugin) explains how to read each kind of tracker; the full schema is in the `trackarr-plugins` [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md).
+The plugin editor checks the plugin structure as well as the YAML syntax. It completes field names and enum values, offers snippets for common blocks, and refuses to save a malformed or invalid plugin. [Writing a plugin](Writing-a-Plugin) explains how to read each kind of tracker; every key is in the [Plugin reference](Plugin-Reference).
 
 To validate plugin files outside the app, with the same rules the API applies on save (schema, `pluginId` format, engine-owned fields, `version` and `schemaVersion`), run from the repository root:
 
