@@ -5,7 +5,7 @@ trackarr runs as a single container. It keeps its data in a SQLite file in the d
 ```yaml
 services:
   trackarr:
-    image: ghcr.io/leandrobattochio/trackarr:v0.5.1
+    image: ghcr.io/leandrobattochio/trackarr:v0.5.3
     container_name: trackarr
     restart: unless-stopped
     ports:
