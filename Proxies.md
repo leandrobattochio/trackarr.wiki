@@ -24,7 +24,7 @@ Edit the integration (or pick it when adding one) and choose the proxy in the **
 - its scheduled and manual syncs go through the proxy;
 - **Test** on the Manage Plugins page goes through it too, when you pick that integration.
 
-Everything else trackarr requests, the plugin download from `trackarr-plugins` and the GitHub release check, never uses a proxy.
+trackarr's other requests, the plugin download from `trackarr-plugins` and the GitHub release check, never use a proxy.
 
 ## Host names: SOCKS4 or SOCKS5
 

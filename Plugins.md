@@ -26,7 +26,7 @@ Other badges:
 
 ## Plugin YAML
 
-TrackArr uses YAML plugin definitions to describe how to connect to a tracker:
+A plugin file has these top-level keys:
 
 - `pluginId`, `displayName`: the id integrations use (it must equal the file name) and the label shown in the UI
 - `version`, `schemaVersion`, `changelog`: the plugin's semver version, the YAML format it uses (`1` today, required in custom plugins) and its release notes
@@ -34,10 +34,10 @@ TrackArr uses YAML plugin definitions to describe how to connect to a tracker:
 - `customFields`: optional tracker-specific inputs beyond the shared integration fields
 - `http`: shared base URL and headers
 - `steps`: HTTP requests and extraction rules
-- `mapping`: how extracted values map into TrackArr stats
+- `mapping`: how extracted values map into trackarr's stats
 - `dashboard`: which stats should be shown on the UI card, including optional `byteUnitSystem` for binary vs decimal byte formatting
 
-The frontend plugin editor validates more than generic YAML syntax. It understands the TrackArr plugin structure, shows completions for supported fields and enums, offers snippets for common blocks, and blocks saves when the document is malformed or semantically invalid. [Writing a plugin](Writing-a-Plugin) walks through the three kinds of tracker and how to read each one; the full schema is documented in the `trackarr-plugins` [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md).
+The plugin editor checks the plugin structure as well as the YAML syntax. It completes field names and enum values, offers snippets for common blocks, and refuses to save a malformed or invalid plugin. [Writing a plugin](Writing-a-Plugin) explains how to read each kind of tracker; the full schema is in the `trackarr-plugins` [`CONTRIBUTING.md`](https://github.com/leandrobattochio/trackarr-plugins/blob/main/CONTRIBUTING.md).
 
 To validate plugin files outside the app, with the same rules the API applies on save (schema, `pluginId` format, engine-owned fields, `version` and `schemaVersion`), run from the repository root:
 

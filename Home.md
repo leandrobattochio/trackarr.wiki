@@ -19,26 +19,17 @@ trackarr is a self-hosted dashboard for private tracker monitoring. It lets you 
 > [!WARNING]
 > The trackarr API and UI have **no authentication**. Anyone who can reach the port can read and change your integrations and plugins, and a changed plugin can send your stored tracker cookies and API keys to any host. Keep trackarr on a trusted network (LAN or VPN) and never publish it to the internet. If you need remote access, put it behind a reverse proxy or VPN that authenticates users.
 
-## What it does
+## Features
 
-- Monitors tracker ratio and transfer stats from a single dashboard
-- Stores historical snapshots for time-based charts
-- Runs recurring sync jobs per integration using cron expressions
-- Downloads the official tracker plugins from [`trackarr-plugins`](https://github.com/leandrobattochio/trackarr-plugins) on every start, so tracker fixes arrive without a new image
-- Lets you edit official plugins (your copy is kept as an override) and create custom plugins from the UI
-- Includes a settings area for HTTP defaults and runtime information
-- Ships as a single production container with the React frontend served by ASP.NET Core
-
-## Core features
-
-- Dashboard with per-tracker cards for ratio, uploaded, downloaded, seed bonus, buffer, hit and runs, and torrent counts
-- Manual sync for any configured integration
-- Automatic recurring sync with Hangfire-backed scheduling
-- Snapshot charts for uploaded/downloaded bytes and torrent activity
-- In-app YAML editor for plugin authoring with schema-aware validation, completions, snippets, and hover docs
+- Dashboard with a card per tracker: ratio, uploaded, downloaded, seed bonus, buffer, hit and runs, and torrent counts
+- Manual sync of any integration, and recurring syncs on a cron schedule per integration, run by Hangfire
+- Historical snapshots, with charts of uploaded and downloaded bytes and torrent activity
+- Official tracker plugins downloaded from [`trackarr-plugins`](https://github.com/leandrobattochio/trackarr-plugins) on every start, so tracker fixes arrive without a new image
+- In-app YAML editor with schema-aware validation, completions, snippets and hover docs. Saving an official plugin keeps your copy as an override; **New Plugin** creates a custom one
 - **Test** button that dry-runs a plugin with an existing integration's settings, without saving anything
 - Outdated-override warning with side-by-side diffs, and a What's New screen with the trackarr and plugin changelogs
 - Settings page for the shared `User-Agent` header and system information
+- A single production container: ASP.NET Core serves the API and the React frontend
 
 ## UI pages
 

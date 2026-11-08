@@ -16,7 +16,7 @@ The frontend runs on `http://localhost:8080` in development and proxies `/api` r
 - Entity Framework Core with SQLite (default) or PostgreSQL
 - Hangfire + `Hangfire.Storage.SQLite`
 - Scalar/OpenAPI in development
-- YAML plugin engine powered by `YamlDotNet`
+- YAML plugin engine built on `YamlDotNet`
 
 The production container serves the API and the built frontend together on port `3000`.
 

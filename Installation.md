@@ -1,6 +1,6 @@
 ## Docker Compose
 
-TrackArr runs as a single container. It keeps its data in a SQLite file in the data volume, so it needs no database server. A minimal `docker-compose.yml` can look like this:
+trackarr runs as a single container. It keeps its data in a SQLite file in the data volume, so it needs no database server. A minimal `docker-compose.yml` can look like this:
 
 ```yaml
 services:
@@ -21,7 +21,6 @@ services:
 ```
 
 Adjust the host volume path, published port, timezone, and image tag to fit your environment. Every setting is listed under [Configuration](Configuration). To keep the data in PostgreSQL instead, read [Using PostgreSQL](Using-PostgreSQL).
-
 
 ## Build the image from the repository
 
@@ -45,28 +44,18 @@ The build downloads the latest `trackarr-plugins` `main` into the image and chec
 
 ## Defaults
 
-Default runtime values:
-
 - App URL: `http://localhost:3000`
 - Persistent data volume: `trackarr_data`
 - Internal data directory: `/data`
-- Default timezone: `America/Sao_Paulo`
-
-The environment variables are listed under [Configuration](Configuration).
-
-Storage layout:
-
-- SQLite (`<Data__Directory>/trackarr.db`) stores the main application data, or PostgreSQL when `ConnectionStrings__PostgresConnection` is set
-- Hangfire stores job data in a SQLite file under `Hangfire__Directory`
-- Plugin definitions are read from `Data__Directory/plugins` (`official/`, `overrides/`, `custom/` and `state.json`)
+- Timezone: `America/Sao_Paulo`
 
 ## Data storage
 
-By default TrackArr stores:
+trackarr stores:
 
 - application data in a SQLite file, `<Data__Directory>/trackarr.db`, or in PostgreSQL when `ConnectionStrings__PostgresConnection` is set
-- Hangfire job state in a separate SQLite database, whichever database holds the application data
-- plugin YAML files on disk
+- Hangfire job state in its own SQLite file under `Hangfire__Directory`, whichever database holds the application data
+- plugin YAML files in `<Data__Directory>/plugins` (`official/`, `overrides/`, `custom/` and `state.json`)
 
 In Docker, `trackarr.db`, the Hangfire files and the plugin definitions (`/data/plugins`) all live under `/data`, so they persist with the mounted volume. **Settings > About** shows the database in use and, for SQLite, the file path.
 
