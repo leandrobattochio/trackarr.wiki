@@ -78,7 +78,7 @@ The address only exists from UNIT3D 8.3.5 on. An older tracker answers with an e
 
 ### How to make the plugin
 
-The UNIT3D plugin is already written, as the [`unit3d` base](https://github.com/leandrobattochio/trackarr-plugins/blob/main/bases/unit3d.yaml). A plugin for one more UNIT3D tracker only names it and points at it (trackarr 0.6 and later):
+The UNIT3D plugin is already written, as the [`unit3d` base](https://github.com/leandrobattochio/trackarr-plugins/blob/main/bases/unit3d.yaml). A plugin for one more UNIT3D tracker only names it and points at it (trackarr 0.5.3 and later):
 
 ```yaml
 pluginId: my-tracker              # lowercase letters, digits and hyphens

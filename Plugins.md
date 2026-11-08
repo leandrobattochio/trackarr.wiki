@@ -30,7 +30,7 @@ A plugin file has these top-level keys:
 
 - `pluginId`, `displayName`: the id integrations use (it must equal the file name) and the label shown in the UI
 - `version`, `schemaVersion`, `changelog`: the plugin's semver version, the YAML format it uses (`1`, or `2` with `extends`; required in custom plugins) and its release notes
-- `extends`: a plugin base whose keys the plugin inherits, such as `unit3d` (trackarr 0.6 and later)
+- `extends`: a plugin base whose keys the plugin inherits, such as `unit3d` (trackarr 0.5.3 and later)
 - `fields`: form inputs required to configure an integration
 - `customFields`: optional tracker-specific inputs beyond the shared integration fields
 - `http`: shared base URL and headers
